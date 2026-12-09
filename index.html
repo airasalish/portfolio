@@ -820,9 +820,11 @@
   .proj p.stack { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 10px; }
   .ctype { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
   /* wide project card: image and text side by side, with breathing room */
+  .proj.wide { align-items: center; }
   .proj.wide .shot { aspect-ratio: 16 / 9; width: 50%; flex: none; }
   .proj.wide .body { padding: 4px 0 8px 40px; }
   @media (max-width: 720px) {
+    .proj.wide { align-items: stretch; }
     .proj.wide .shot { width: 100%; }
     .proj.wide .body { padding: 20px 0 8px; }
     .g-full { grid-row: span 1; }
@@ -969,7 +971,7 @@
         <button class="shot vid" data-play="mp4" data-src-full="vid/raasta-full.mp4" data-title="Raasta, 2-minute pitch" aria-label="Play the Raasta pitch video">
           <img class="still" src="img/raasta.jpg" alt="" loading="lazy" style="object-position:left center">
           <video muted playsinline loop preload="none" poster="vid/raasta-poster.jpg" data-src="vid/raasta-glimpse.mp4" style="object-position:left center"></video>
-          <span class="ff">Preview</span><span class="play"><i>▶</i>2-min pitch</span>
+          <span class="play"><i>▶</i>2-min pitch</span>
         </button>
         <div class="body">
           <span class="eyebrow">Citi India Hackathon · 2026 · 3rd of 1,100 teams</span>
@@ -1487,7 +1489,14 @@ const stopPreview = tile => {
   try { v.currentTime = 0; } catch (e) {}
   tile.classList.remove('playing');
 };
+/* the wide feature card plays while it is on screen instead, and stops once scrolled past */
+const inView = [...document.querySelectorAll('.proj.wide .shot.vid')];
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? startPreview(e.target) : stopPreview(e.target)), { threshold: 0.6 });
+  inView.forEach(t => io.observe(t));
+}
 document.querySelectorAll('.shot.vid').forEach(tile => {
+  if (inView.includes(tile)) return;
   tile.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') startPreview(tile); });
   tile.addEventListener('pointerleave', () => stopPreview(tile));
   tile.addEventListener('focus', () => startPreview(tile));
