@@ -240,6 +240,7 @@
   .g-wide { grid-column: span 3; grid-row: span 2; }
   .g-tall { grid-row: span 2; }
   .g-half { grid-column: span 2; grid-row: span 1; }
+  .g-full { grid-column: 1 / -1; grid-row: span 2; }
   .me-pin { position: absolute; transform: translate(-50%, -100%); background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; opacity: 0; transition: opacity .3s; }
   .me-pin::after { content: ''; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--accent); }
 
@@ -824,6 +825,7 @@
   @media (max-width: 720px) {
     .proj.wide .shot { width: 100%; }
     .proj.wide .body { padding: 20px 0 8px; }
+    .g-full { grid-row: span 1; }
   }
 </style>
 </head>
@@ -1109,9 +1111,14 @@
   <section class="block" id="moments">
     <div class="head"><div><span class="kicker">Moments</span><h2>Off the screen</h2></div></div>
     <div class="gallery">
+      <button class="shot-btn g-full" data-open="img/citi-team.jpg" data-cap="Team Absolute Zero at the Citi India Hackathon 2026: Aira Salish, Akshaj Sun, Pranshu Verma and Gautam. 3rd of 1,100 teams.">
+        <img src="img/citi-team.jpg" alt="Participants of the Citi India Hackathon 2026 on stage" loading="lazy" style="object-position:35% 50%">
+        <span class="me-pin" data-fx="0.3375" data-fy="0.49" data-ox="0.35">Me</span>
+        <figcaption><b>Citi India Hackathon · 3rd of 1,100 teams</b>Team Absolute Zero: Aira Salish, Akshaj Sun, Pranshu Verma, Gautam · 2026</figcaption>
+      </button>
       <button class="shot-btn g-wide" data-open="img/bb-team.jpg" data-cap="With the BabyBillion team at the Bengaluru office, 2025">
         <img src="img/bb-team.jpg" alt="The BabyBillion team" loading="lazy" style="object-position:0% 50%">
-        <span class="me-pin" id="mePin" data-fx="0.069" data-fy="0.125">Me</span>
+        <span class="me-pin" data-fx="0.069" data-fy="0.125">Me</span>
         <figcaption><b>BabyBillion team</b>Bengaluru, 2025</figcaption>
       </button>
       <button class="shot-btn g-tall" data-open="img/citi-me.jpg" data-cap="At Citi during the Citi Bridge Program 2026">
@@ -1514,17 +1521,20 @@ player.addEventListener('click', e => { if (e.target === player || e.target.clas
 })();
 
 /* keep the "Me" pin on the right person however the photo is cropped (object-fit: cover, anchored left) */
-const pin = document.getElementById('mePin'), pinImg = pin.parentElement.querySelector('img');
-const placePin = () => {
-  if (!pinImg.naturalWidth) return;
-  const w = pinImg.clientWidth, h = pinImg.clientHeight, s = Math.max(w / pinImg.naturalWidth, h / pinImg.naturalHeight);
-  const dw = pinImg.naturalWidth * s, dh = pinImg.naturalHeight * s;
-  pin.style.left = Math.max(24, pin.dataset.fx * dw) + 'px';
-  pin.style.top = ((h - dh) / 2 + pin.dataset.fy * dh) + 'px';
-  pin.style.opacity = 1;
-};
-pinImg.addEventListener('load', placePin); placePin();
-if ('ResizeObserver' in window) new ResizeObserver(placePin).observe(pinImg); else addEventListener('resize', placePin);
+/* data-ox is the photo's horizontal object-position (0 = anchored left) */
+document.querySelectorAll('.me-pin').forEach(pin => {
+  const pinImg = pin.parentElement.querySelector('img');
+  const placePin = () => {
+    if (!pinImg.naturalWidth) return;
+    const w = pinImg.clientWidth, h = pinImg.clientHeight, s = Math.max(w / pinImg.naturalWidth, h / pinImg.naturalHeight);
+    const dw = pinImg.naturalWidth * s, dh = pinImg.naturalHeight * s, ox = parseFloat(pin.dataset.ox || 0);
+    pin.style.left = Math.max(24, (w - dw) * ox + pin.dataset.fx * dw) + 'px';
+    pin.style.top = ((h - dh) / 2 + pin.dataset.fy * dh) + 'px';
+    pin.style.opacity = 1;
+  };
+  pinImg.addEventListener('load', placePin); placePin();
+  if ('ResizeObserver' in window) new ResizeObserver(placePin).observe(pinImg); else addEventListener('resize', placePin);
+});
 
 /* matrix: hovering a column header or cell highlights that habit down the table */
 const matrix = document.querySelector('.matrix');
