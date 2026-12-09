@@ -821,6 +821,10 @@
   .ctype { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
   /* wide project card: image and text side by side, with breathing room */
   .proj.wide { align-items: center; }
+  /* teammates get quieter name tags than "Me"; one is raised on a longer stem so the three don't overlap */
+  .me-pin.mate { background: rgba(17,17,15,.85); color: #fff; }
+  .me-pin.mate::after { border-top-color: rgba(17,17,15,.85); }
+  .me-pin.mate.up::after { border: 0; width: 2px; height: 34px; background: rgba(255,255,255,.75); }
   .proj.wide .shot { aspect-ratio: 16 / 9; width: 50%; flex: none; }
   .proj.wide .body { padding: 4px 0 8px 40px; }
   @media (max-width: 720px) {
@@ -828,6 +832,7 @@
     .proj.wide .shot { width: 100%; }
     .proj.wide .body { padding: 20px 0 8px; }
     .g-full { grid-row: span 1; }
+    .me-pin.mate { display: none; }
   }
 </style>
 </head>
@@ -1116,6 +1121,9 @@
       <button class="shot-btn g-full" data-open="img/citi-team.jpg" data-cap="Team Absolute Zero at the Citi India Hackathon 2026: Aira Salish, Akshaj Sun, Pranshu Verma and Gautam. 3rd of 1,100 teams.">
         <img src="img/citi-team.jpg" alt="Participants of the Citi India Hackathon 2026 on stage" loading="lazy" style="object-position:35% 50%">
         <span class="me-pin" data-fx="0.3375" data-fy="0.49" data-ox="0.35">Me</span>
+        <span class="me-pin mate" data-fx="0.330" data-fy="0.346" data-ox="0.35">Akshaj</span>
+        <span class="me-pin mate up" data-fx="0.385" data-fy="0.345" data-ox="0.35" data-lift="34">Pranshu</span>
+        <span class="me-pin mate" data-fx="0.424" data-fy="0.330" data-ox="0.35">Gautam</span>
         <figcaption><b>Citi India Hackathon · 3rd of 1,100 teams</b>Team Absolute Zero: Aira Salish, Akshaj Sun, Pranshu Verma, Gautam · 2026</figcaption>
       </button>
       <button class="shot-btn g-wide" data-open="img/bb-team.jpg" data-cap="With the BabyBillion team at the Bengaluru office, 2025">
@@ -1538,7 +1546,7 @@ document.querySelectorAll('.me-pin').forEach(pin => {
     const w = pinImg.clientWidth, h = pinImg.clientHeight, s = Math.max(w / pinImg.naturalWidth, h / pinImg.naturalHeight);
     const dw = pinImg.naturalWidth * s, dh = pinImg.naturalHeight * s, ox = parseFloat(pin.dataset.ox || 0);
     pin.style.left = Math.max(24, (w - dw) * ox + pin.dataset.fx * dw) + 'px';
-    pin.style.top = ((h - dh) / 2 + pin.dataset.fy * dh) + 'px';
+    pin.style.top = ((h - dh) / 2 + pin.dataset.fy * dh - (pin.dataset.lift || 0)) + 'px';
     pin.style.opacity = 1;
   };
   pinImg.addEventListener('load', placePin); placePin();
