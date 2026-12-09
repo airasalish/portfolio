@@ -741,7 +741,7 @@
   .cf input, .cf select, .cf textarea { border-radius: 2px; }
   #compose .via a { border-radius: 2px; }
 
-  @media (max-width: 760px) {
+  @media (max-width: 720px) {
     .letter + .letter { border-left: 0; padding-left: 0; }
     .letter { padding-right: 0; }
     .stats div + div { padding-left: 18px; }
@@ -818,6 +818,13 @@
   .receipts { counter-increment: sec; }
   .proj p.stack { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 10px; }
   .ctype { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  /* wide project card: image and text side by side, with breathing room */
+  .proj.wide .shot { aspect-ratio: 16 / 9; width: 50%; flex: none; }
+  .proj.wide .body { padding: 4px 0 8px 40px; }
+  @media (max-width: 720px) {
+    .proj.wide .shot { width: 100%; }
+    .proj.wide .body { padding: 20px 0 8px; }
+  }
 </style>
 </head>
 <body>
@@ -849,7 +856,6 @@
 
 <nav class="rail" id="rail" aria-label="Sections">
   <a href="#abc">Highlights</a>
-  <a href="#about">About</a>
   <a href="#experience">Work</a>
   <a href="#projects">Projects</a>
   <a href="#orchestrate">Hackathons</a>
@@ -911,27 +917,6 @@
       <button class="btn sm" data-compose="forward">Forward to your team</button>
       <button class="btn sm" data-vcard>Save contact</button>
       <button class="btn sm" data-copy="airasalish@gmail.com">Copy email</button>
-    </div>
-  </section>
-
-  <section class="block" id="about">
-    <div class="head"><div><span class="kicker">About</span><h2>The short of it</h2></div></div>
-    <div class="about">
-      <ul class="tldr">
-        <li><b>What I do:</b> make LLMs less wrong, then prove it with tests.</li>
-        <li><b>How:</b> important logic in plain code, the model for the messy parts.</li>
-        <li><b>Proof I mean it:</b> I switched off my own shipped feature when the tests failed it.</li>
-        <li><b>Off the clock:</b> archery, hackathons, and a 4:44 am start.</li>
-      </ul>
-      <div class="facts">
-        <img src="img/aira-2.jpg?v=2" alt="Aira K. Salish" loading="lazy">
-        <dl>
-          <div><dt>From</dt><dd>Kannur, Kerala</dd></div>
-          <div><dt>Studying</dt><dd>B.Tech CSE (AI &amp; ML), SRM</dd></div>
-          <div><dt>Graduating</dt><dd>2027</dd></div>
-          <div><dt>Eligibility</dt><dd>Indian citizen, no backlogs</dd></div>
-        </dl>
-      </div>
     </div>
   </section>
 
