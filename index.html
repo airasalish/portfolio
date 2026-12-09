@@ -825,6 +825,9 @@
   .me-pin.mate { background: rgba(17,17,15,.5); color: rgba(255,255,255,.88); font-size: 10.5px; padding: 2px 7px; box-shadow: none; backdrop-filter: blur(4px); }
   .me-pin.mate::after { border-width: 4px; border-top-color: rgba(17,17,15,.5); }
   .me-pin.mate.up::after { border: 0; width: 1px; height: 34px; background: rgba(255,255,255,.45); }
+  /* names stay hidden until the pointer is over the photo */
+  .me-pin.mate { opacity: 0 !important; }
+  .shot-btn:hover .me-pin.mate, .shot-btn:focus-visible .me-pin.mate { opacity: 1 !important; }
   .proj.wide .shot { aspect-ratio: 16 / 9; width: 50%; flex: none; }
   .proj.wide .body { padding: 4px 0 8px 40px; }
   @media (max-width: 720px) {
