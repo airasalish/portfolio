@@ -791,9 +791,9 @@
   .round p { font-size: 15px; }
   .round h3 { margin-top: 14px; }
   .r-links { margin-top: 12px; }
-  .certs.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .certs.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
   .certs.tiles .cert { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px 20px 22px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
-  .certs.tiles .cert:not(:nth-child(4n+1)) { padding-left: 20px; border-left: 1px solid var(--line); }
+  .certs.tiles .cert:not(:nth-child(3n+1)) { padding-left: 20px; border-left: 1px solid var(--line); }
   .certs.tiles div.cert { cursor: default; }
   .certs.tiles .cert h3 { font-size: 18px; }
   .certs.tiles .cert .sub { font-size: 13px; margin-top: 2px; }
@@ -804,7 +804,7 @@
   .verify a, a.inline { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
   .skill-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .skill-row span { font-family: var(--mono); font-size: 13px; padding: 7px 12px; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--ink); }
-  @media (max-width: 980px) { .certs.tiles { grid-template-columns: repeat(2, 1fr); } .certs.tiles .cert:not(:nth-child(4n+1)) { padding-left: 0; border-left: 0; } .certs.tiles .cert:nth-child(2n) { padding-left: 16px; border-left: 1px solid var(--line); } }
+  @media (max-width: 980px) { .certs.tiles { grid-template-columns: repeat(2, 1fr); } .certs.tiles .cert:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; } .certs.tiles .cert:nth-child(2n) { padding-left: 16px; border-left: 1px solid var(--line); } }
   @media (max-width: 760px) { .stats a + a { padding-left: 16px; } .stats a:nth-child(3) { border-left: 0; padding-left: 0; } .stats a:nth-child(n+3) { border-top: 1px solid var(--line); } .tldr li { font-size: 16.5px; } }
   .receipts { counter-increment: sec; }
   .proj p.stack { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 10px; }
@@ -827,6 +827,9 @@
     .g-full { grid-row: span 1; }
     .me-pin.mate { display: none; }
   }
+  #soundBtn, .head .kicker { display: none; }
+  .led { margin-top: 28px; }
+  .proj.wide .body { padding-top: 20px; }
 </style>
 </head>
 <body>
@@ -862,7 +865,7 @@
   <a href="#projects">Projects</a>
   <a href="#orchestrate">Hackathons</a>
   <a href="#certifications">Certificates</a>
-  <a href="#moments">Photos</a>
+  <a href="#moments">Moments</a>
   <a href="#contact">Contact</a>
 </nav>
 
@@ -895,7 +898,6 @@
     <div class="chips">
       <a href="#certifications">Invited to HackerRank Earn</a>
       <a href="#certifications">Top 5% · Citi Bridge</a>
-      <a href="#projects">4 live products</a>
       <a href="#certifications">GSSoC contributor · 2025 &amp; 2026</a>
       <a href="#experience">ACM-W Technical Lead</a>
     </div>
@@ -912,16 +914,10 @@
       <img class="logo-img" src="img/logos/gssoc.png" alt="GirlScript Summer of Code" title="GirlScript Summer of Code">
       <span class="word groww" title="Groww"><img src="img/logos/groww-mark.png" alt="">Groww</span>
     </div>
-    <div class="quick" role="group" aria-label="Quick actions">
-      <a class="btn sm primary" href="docs/aira-salish-resume.pdf" download="Aira-Salish-Resume.pdf">Résumé (PDF)</a>
-      <button class="btn sm" data-compose="forward">Share with a colleague</button>
-      <button class="btn sm" data-vcard>Save contact</button>
-      <button class="btn sm" data-copy="airasalish@gmail.com">Copy email</button>
-    </div>
   </section>
 
   <section class="block" id="experience">
-    <div class="head"><div><span class="kicker">Experience</span><h2>Work experience</h2></div></div>
+    <div class="head"><div><span class="kicker"></span><h2>Work experience</h2></div></div>
     <div class="timeline">
       <article class="job">
         <div class="lg">S</div>
@@ -961,7 +957,7 @@
   </section>
 
   <section class="block" id="projects">
-    <div class="head"><div><span class="kicker">Projects</span><h2>Selected projects</h2></div><p>Hover over a card to preview the demo.</p></div>
+    <div class="head"><div><span class="kicker"></span><h2>Selected projects</h2></div></div>
     <div class="projects">
       <article class="proj wide" id="p-raasta">
         <button class="shot vid" data-play="mp4" data-src-full="vid/raasta-full.mp4" data-title="Raasta, 2-minute pitch" aria-label="Play the Raasta pitch video">
@@ -975,7 +971,7 @@
           <p>A voice-based career guide for students in rural India. A student speaks in Tamil, Malayalam, Hindi or English. Raasta identifies the skills they already have and sets out a week-by-week route of real courses, apprenticeships and scholarships, each linked to its official source.</p>
           <p class="stack">Team Absolute Zero: Aira Salish, Akshaj Sun, Pranshu Verma, Gautam</p>
           <p class="stack">Sarvam AI voice · 1.1M government records indexed</p>
-          <div class="foot"><span class="metric"><b>Runner Up</b> of 1,100+ teams · live</span><span class="links"><button class="btn sm primary" data-play="mp4" data-src-full="vid/raasta-full.mp4" data-title="Raasta, 2-minute pitch">▶ Pitch</button><button class="btn sm" data-open="img/citi-team.jpg" data-cap="Team Absolute Zero at the Citi India Hackathon 2026: Aira Salish, Akshaj Sun, Pranshu Verma and Gautam">Team photo</button><button class="btn sm" data-open="img/citi-hack-cert.jpg" data-cap="Citi India Hackathon 2026: Certificate of Recognition, Runner Up">Certificate</button></span></div>
+          <div class="foot"><span class="metric"><b>Runner Up</b> of 1,100+ teams</span><span class="links"><button class="btn sm primary" data-play="mp4" data-src-full="vid/raasta-full.mp4" data-title="Raasta, 2-minute pitch">▶ Pitch</button><button class="btn sm" data-open="img/citi-team.jpg" data-cap="Team Absolute Zero at the Citi India Hackathon 2026: Aira Salish, Akshaj Sun, Pranshu Verma and Gautam">Team photo</button><button class="btn sm" data-open="img/citi-hack-cert.jpg" data-cap="Citi India Hackathon 2026: Certificate of Recognition, Runner Up">Certificate</button></span></div>
         </div>
       </article>
       <article class="proj" id="p-warrant">
@@ -1003,7 +999,7 @@
           <h3>DRIFT</h3>
           <p>DRIFT shows investors what has changed in the market data they follow, using five transparent rules that each show their evidence, plus an optional AI summary. Deployed end to end and in use.</p>
           <p class="stack">Python · PostgreSQL · React</p>
-          <div class="foot"><span class="metric"><b>121</b> tests · <b>191</b> commits · live</span><span class="links"><button class="btn sm primary" data-play="yt" data-yt="l2lPWKitNJ0" data-title="DRIFT, 8-minute pitch">▶ Pitch</button><a class="btn sm" href="https://github.com/airasalish/drift" target="_blank" rel="noopener">Code</a></span></div>
+          <div class="foot"><span class="metric"><b>121</b> tests · <b>191</b> commits</span><span class="links"><button class="btn sm primary" data-play="yt" data-yt="l2lPWKitNJ0" data-title="DRIFT, 8-minute pitch">▶ Pitch</button><a class="btn sm" href="https://github.com/airasalish/drift" target="_blank" rel="noopener">Code</a></span></div>
         </div>
       </article>
       <article class="proj" id="p-aira">
@@ -1017,7 +1013,7 @@
           <h3>AIRA</h3>
           <p>Type a goal like "win back customers who stopped ordering." AIRA picks the audience, writes three message variants, chooses WhatsApp or email and tracks delivery live, in under 30 seconds.</p>
           <p class="stack">Next.js · Llama 3.3 on Groq · Node</p>
-          <div class="foot"><span class="metric"><b>35</b> bugs found and fixed · live</span><span class="links"><button class="btn sm primary" data-play="mp4" data-src-full="vid/aira-full.mp4" data-title="AIRA, 5-minute walkthrough">▶ Demo</button><a class="btn sm" href="https://github.com/airasalish/AIRA-AI-Reach-Agent" target="_blank" rel="noopener">Code</a></span></div>
+          <div class="foot"><span class="metric"><b>35</b> bugs found and fixed</span><span class="links"><button class="btn sm primary" data-play="mp4" data-src-full="vid/aira-full.mp4" data-title="AIRA, 5-minute walkthrough">▶ Demo</button><a class="btn sm" href="https://github.com/airasalish/AIRA-AI-Reach-Agent" target="_blank" rel="noopener">Code</a></span></div>
         </div>
       </article>
       <article class="proj" id="p-seismo">
@@ -1039,7 +1035,7 @@
   </section>
 
   <section class="block" id="orchestrate">
-    <div class="head"><div><span class="kicker">HackerRank Orchestrate · 2026</span><h2>#206 → #27 → #84</h2></div><p>HackerRank's 24-hour AI agent hackathon. 15,295 signed up; 2,039 shipped.</p></div>
+    <div class="head"><div><span class="kicker"></span><h2>HackerRank Orchestrate</h2></div><p>A 24-hour AI agent hackathon. I entered three rounds in 2026, with a best finish of #27.</p></div>
     <div class="rounds">
       <article class="round">
         <div class="r-top"><span class="r-step">June</span><span class="r-pct">Top 11.6%</span></div>
@@ -1068,7 +1064,7 @@
   </section>
 
   <section class="block" id="certifications">
-    <div class="head"><div><span class="kicker">Certificates</span><h2>Certifications and awards</h2></div><p>Official certificates from AWS, SAP, Red Hat, HackerRank and Citi. Select one to view it.</p></div>
+    <div class="head"><div><span class="kicker"></span><h2>Certifications and awards</h2></div><p>Official certificates from AWS, SAP, Red Hat, HackerRank and Citi. Select one to view it.</p></div>
     <div class="certs tiles">
       <button class="cert" data-open="img/aws.jpg?v=3" data-cap="AWS Certified AI Practitioner" data-pdf="docs/aws-ai-practitioner.pdf?v=3">
         <div class="lg"><span class="logo" style="--brand:#FF9900;--m:url(img/logos/amazonwebservices.svg)"></span></div>
@@ -1111,7 +1107,7 @@
   </section>
 
   <section class="block" id="moments">
-    <div class="head"><div><span class="kicker">Moments</span><h2>Teams and events</h2></div></div>
+    <div class="head"><div><span class="kicker"></span><h2>Teams and events</h2></div></div>
     <div class="gallery">
       <button class="shot-btn g-full" data-open="img/citi-team.jpg" data-cap="Team Absolute Zero at the Citi India Hackathon 2026: Aira Salish, Akshaj Sun, Pranshu Verma and Gautam. Runner Up among 1,100+ teams.">
         <img src="img/citi-team.jpg" alt="Participants of the Citi India Hackathon 2026 on stage" loading="lazy" style="object-position:35% 50%">
@@ -1142,7 +1138,7 @@
   </section>
 
   <section class="block" id="more">
-    <div class="head"><div><span class="kicker">Side builds</span><h2>Other projects</h2></div></div>
+    <div class="head"><div><span class="kicker"></span><h2>Other projects</h2></div></div>
     <div class="more">
       <a class="more-item has-img" href="https://daily-ritual-livid.vercel.app" target="_blank" rel="noopener">
         <img src="img/daily-ritual.jpg" alt="Daily Ritual planner" loading="lazy">
@@ -1158,7 +1154,7 @@
   </section>
 
   <section class="block" id="skills">
-    <div class="head"><div><span class="kicker">Skills</span><h2>Technical skills</h2></div><p>Full list on the <a class="inline" href="docs/aira-salish-resume.pdf" download="Aira-Salish-Resume.pdf">résumé</a>.</p></div>
+    <div class="head"><div><span class="kicker"></span><h2>Technical skills</h2></div><p>Full list on the <a class="inline" href="docs/aira-salish-resume.pdf" download="Aira-Salish-Resume.pdf">résumé</a>.</p></div>
     <div class="skill-row">
       <span>Python</span><span>LLM APIs</span><span>Prompting</span><span>AI agents</span><span>LLM evaluation</span><span>RAG</span><span>SQL</span><span>PostgreSQL</span><span>React</span><span>REST APIs</span><span>Docker</span><span>AWS</span><span>Git</span><span>pandas</span><span>Java</span><span>Linux</span>
     </div>
@@ -1444,17 +1440,6 @@ document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click
   else if (await copyText(SITE)) { toast('Link copied, paste it anywhere'); Sound.press(); }
 }));
 
-/* every project and hackathon card gets an "Ask me about this" button */
-document.querySelectorAll('#projects .proj, #orchestrate .round').forEach(card => {
-  const name = (card.querySelector('h3').textContent || '').replace('↗', '').trim();
-  let extra = card.querySelector('.links, .r-links');
-  if (!extra) { extra = document.createElement('div'); extra.className = 'extra'; (card.querySelector('.links') || card.querySelector('.r-links') || card.querySelector('.body') || card).appendChild(extra); }
-  const b = document.createElement('button'); b.className = 'btn sm';
-  b.textContent = 'Ask me about this';
-  b.addEventListener('click', () => openCompose('project', name));
-  b.addEventListener('pointerenter', () => fine && Sound.tick());
-  extra.appendChild(b);
-});
 
 /* ---------- project videos: fast-forward preview in view, full pitch on click ---------- */
 const vids = [...document.querySelectorAll('.shot.vid video')];
