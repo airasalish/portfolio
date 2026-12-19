@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRM Simulator | Aira K. Salish</title>
+<meta name="description" content="A whole college campus you can run, skate and ride through in a browser tab.">
+<meta property="og:title" content="SRM Simulator">
+<meta property="og:description" content="A whole college campus you can run, skate and ride through in a browser tab.">
+<meta property="og:image" content="/work/srm-simulator/img/gate.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #111113; --surface: #19191c; --ink: #f2f1ee; --text: #c9c8c4; --muted: #8d8c88; --line: #2a2a2e; --line-strong: #3a3a3f; --accent: #f08a5d; --serif: 'Newsreader', Georgia, serif; --mono: 'IBM Plex Mono', monospace; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 17px/1.65 'IBM Plex Sans', system-ui, sans-serif; }
+a { color: inherit; } a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 28px 24px 90px; }
+.back { font: 13px var(--mono); color: var(--muted); text-decoration: none; } .back:hover { color: var(--accent); }
+h1 { font: 400 clamp(46px, 9vw, 92px)/1 var(--serif); letter-spacing: -.025em; color: var(--ink); margin: 64px 0 18px; }
+.lede { font: 300 clamp(21px, 3vw, 28px)/1.4 var(--serif); color: var(--ink); max-width: 30em; }
+.facts { display: grid; grid-template-columns: .6fr 1.2fr 2fr 1fr; gap: 24px; margin: 44px 0 40px; padding-top: 20px; border-top: 1px solid var(--line-strong); font-size: 15px; line-height: 1.55; }
+dt { font: 12px var(--mono); color: var(--muted); margin-bottom: 6px; } dd { margin: 0; }
+dd a, .credit a { color: var(--accent); text-underline-offset: 4px; }
+img, video { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--surface); }
+figure { margin: 0; } figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.play { display: inline-block; margin: 28px 0 0; padding: 13px 24px; border-radius: 8px; background: var(--accent); color: #111113; font-weight: 600; text-decoration: none; } .play:hover { background: var(--ink); }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); margin: 72px 0 0; border-block: 1px solid var(--line-strong); }
+.nums div { padding: 22px 16px 22px 0; } .nums div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.nums b { display: block; font: 400 clamp(32px, 5vw, 50px)/1.1 var(--serif); color: var(--ink); font-variant-numeric: lining-nums; } .nums span { font-size: 14px; color: var(--muted); }
+section { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px 40px; margin-top: 80px; }
+h2 { font: 400 27px/1.2 var(--serif); color: var(--ink); } section > div > p { max-width: 36em; } p + p { margin-top: 1em; } p + figure, p + .pair, p + .modes, p + .pal { margin-top: 28px; }
+.wide { margin-top: 80px; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .pair + figure { margin-top: 24px; }
+.modes { list-style: none; padding: 0; border-top: 1px solid var(--line); } .modes li { display: grid; grid-template-columns: 11em 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); } .modes b { color: var(--ink); font-weight: 500; }
+.pal { display: flex; border-radius: 10px; overflow: hidden; } .pal i { flex: 1; height: 88px; }
+.credit { margin-top: 90px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+@media (max-width: 720px) { h1 { margin-top: 44px; } .facts { grid-template-columns: 1fr 1fr; } .nums { grid-template-columns: 1fr 1fr; } .nums div:nth-child(3) { padding-left: 0; border-left: 0; } .nums div:nth-child(n+3) { border-top: 1px solid var(--line); } section { grid-template-columns: 1fr; margin-top: 60px; } .wide { margin-top: 60px; } .modes li { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body><main class="wrap">
+<a class="back" href="https://www.airak.in/">← airak.in</a>
+<h1>SRM Simulator</h1>
+<p class="lede">My whole college campus, in a browser tab. You have nine minutes to get to class and a crow has opinions about your shirt.</p>
+<dl class="facts">
+  <div><dt>Year</dt><dd>2026</dd></div>
+  <div><dt>Role</dt><dd>Direction, game design, playtesting</dd></div>
+  <div><dt>Made with</dt><dd>Three.js, plain JavaScript, AI coding tools, OpenStreetMap, Vercel</dd></div>
+  <div><dt>Link</dt><dd><a href="https://srm.airak.in">srm.airak.in ↗</a></dd></div>
+</dl>
+<figure><img src="/work/srm-simulator/img/gate.jpg" width="1800" height="1013" alt="The pink Arch Gate in the game, with the golden statue in front of it and a car passing"></figure>
+<a class="play" href="https://srm.airak.in">Play it ↗</a>
+<div class="nums">
+  <div><b>111</b><span>buildings from real map data</span></div>
+  <div><b>6,696</b><span>trees</span></div>
+  <div><b>22</b><span>characters to talk to</span></div>
+  <div><b>0</b><span>imported 3D models</span></div>
+</div>
+<section><h2>What it is</h2><div>
+  <p>SRM's Kattankulathur campus, rebuilt as a small, silly 3D game. It opens in a browser with nothing to download, on a laptop or a phone.</p>
+  <p>You can wander around and talk to people, or pick a way to be late:</p>
+  <ul class="modes">
+    <li><b>8 AM Station Dash</b><span>Off the train at Potheri, over the skybridge, into class before the bell.</span></li>
+    <li><b>Cabode Walk</b><span>The bus has left. Lake Road has not.</span></li>
+    <li><b>GST Road Rush</b><span>A motorbike commute where the traffic fights back.</span></li>
+    <li><b>Java Rush</b><span>Feed Meera before lunch ends. Meera is never full.</span></li>
+  </ul>
+</div></section>
+<figure class="wide"><video src="/work/srm-simulator/img/trailer.mp4" poster="/work/srm-simulator/img/rush.jpg" controls playsinline preload="none" width="1280" height="720"></video><figcaption>The 15-second trailer, cut from real gameplay.</figcaption></figure>
+<section><h2>Getting the campus right</h2><div>
+  <p>Building footprints, paths and the lake come from OpenStreetMap, and the ground follows real elevation data. That gets you a correct campus that nobody recognises.</p>
+  <p>The rest came from photos and from walking there: the pink of the Arch Gate, Tech Park's yellow and red, which stalls are inside Java, how high the walls really are. Every time something looked wrong, I sent it back.</p>
+  <div class="pair"><figure><img loading="lazy" src="/work/srm-simulator/img/tp2.jpg" width="1800" height="1013" alt="Tech Park's yellow, red and blue front beside the terracotta Tech Park 2"><figcaption>Tech Park and Tech Park 2</figcaption></figure><figure><img loading="lazy" src="/work/srm-simulator/img/ub.jpg" width="1800" height="1013" alt="The white University Building with tall blue windows"><figcaption>University Building</figcaption></figure></div>
+  <figure><img loading="lazy" src="/work/srm-simulator/img/java.jpg" width="1800" height="1013" alt="Java food court with red, white and blue seats and a row of food stalls"><figcaption>Java, the food court</figcaption></figure>
+</div></section>
+<section><h2>One palette, no models</h2><div>
+  <p>Everything is built in code from simple shapes: the buildings, the scooters, the crow, the people. All the colours live in one list, so the place feels like one world and changing the mood means changing one file.</p>
+  <div class="pal" role="img" aria-label="Campus colours: cream, gate pink, terracotta, glass blue, gulmohar orange, statue gold, lawn green, tree green"><i style="background:#eee3cf"></i><i style="background:#eec0b4"></i><i style="background:#a5634a"></i><i style="background:#315b8d"></i><i style="background:#c9532c"></i><i style="background:#d3a52c"></i><i style="background:#6f9443"></i><i style="background:#3c5526"></i></div>
+</div></section>
+<section><h2>Keeping it silly</h2><div>
+  <p>The characters talk like a fever dream with a straight face. They never start the conversation, and they're never the joke.</p>
+  <p>A lot of the work was taking things out. The game had movie-style cutscenes between modes; they were glitchy and got in the way, so I cut all of them. It had auto-run on by default, until it felt like the game was playing itself. Now you run with your own keys.</p>
+  <figure><img loading="lazy" src="/work/srm-simulator/img/srm.jpg" width="1800" height="1013" alt="White hashtag SRM letters on the lawn with Tech Park behind"></figure>
+</div></section>
+<section><h2>How I worked</h2><div>
+  <p>AI tools wrote most of the code. I decided what the game should be, played every version, compared it with the real campus and said exactly what was wrong: a wall too low, a street too empty, a joke trying too hard.</p>
+  <p>The first commit was on 15 December 2026. Three days and 110 commits later it was live, at about 14,000 lines.</p>
+</div></section>
+<section><h2>What I learned</h2><div>
+  <p>Making things is quick now. Noticing what's off, and explaining it clearly enough for someone or something else to fix, is the actual job. It also helps to know what you're making. This is a goofy campus game, and it got better each time I stopped it from acting like a serious one.</p>
+</div></section>
+<figure class="wide"><img loading="lazy" src="/work/srm-simulator/img/final.jpg" width="1800" height="1013" alt="The whole campus seen from the air"></figure>
+<a class="play" href="https://srm.airak.in">Play it ↗</a>
+<p class="credit">Unofficial fan project, not affiliated with SRMIST. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Elevation: Open-Meteo (CC BY 4.0), Copernicus DEM GLO-90.</p>
+</main></body></html>
